@@ -28,10 +28,10 @@ export default function Hero() {
       {/* Cinematic Video Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
-          autoPlay
-          loop
-          muted
-          playsInline
+          autoPlay={true}
+          loop={true}
+          muted={true}
+          playsInline={true}
           className="absolute top-1/2 left-1/2 min-w-full min-h-full -translate-x-1/2 -translate-y-1/2 object-cover scale-[1.03]"
         >
           <source

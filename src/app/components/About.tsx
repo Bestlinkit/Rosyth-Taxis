@@ -61,6 +61,17 @@ export default function About() {
               </motion.div>
             </AnimatePresence>
 
+            {/* Preload next image in background for instant loading */}
+            <div className="hidden">
+              <Image
+                src={carouselImages[(index + 1) % carouselImages.length]}
+                alt="preload-next"
+                width={10}
+                height={10}
+                priority={true}
+              />
+            </div>
+
             {/* Dark glass overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-bg-dark/60 via-transparent to-transparent z-10" />
             

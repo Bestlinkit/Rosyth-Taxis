@@ -54,6 +54,7 @@ export default function Navbar() {
               src="/IMG/Logo/Logo.png"
               alt="Rosyth Taxis Logo"
               fill
+              sizes="40px"
               className="object-contain p-1"
               priority
             />
