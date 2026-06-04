@@ -103,7 +103,21 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-light text-white/40">
-          <p>© {currentYear} Rosyth Taxis. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p>© {currentYear} Rosyth Taxis. All rights reserved.</p>
+            <span className="hidden sm:inline text-white/10">|</span>
+            <p>
+              Develop by{" "}
+              <a
+                href="https://bestlinkdigitaltech.online"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors underline decoration-white/10 hover:decoration-primary/40"
+              >
+                Bestlink Digital Tech
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-2">
             <ShieldCheck size={14} className="text-primary" />
             <span>Licensed Taxi Operator • Fife Council</span>
