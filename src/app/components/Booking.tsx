@@ -40,6 +40,11 @@ export default function Booking() {
   // Collapsible notes state
   const [showNotes, setShowNotes] = useState(false);
 
+  // Time selector states
+  const [selectedHour, setSelectedHour] = useState("12");
+  const [selectedMinute, setSelectedMinute] = useState("00");
+  const [selectedAmPm, setSelectedAmPm] = useState("PM");
+
   const {
     register,
     handleSubmit,
@@ -54,6 +59,11 @@ export default function Booking() {
   const watchedPickup = watch("pickup", "");
   const watchedDestination = watch("destination", "");
   const watchedDate = watch("date", "");
+
+  // Sync custom time selectors to form time value
+  useEffect(() => {
+    setValue("time", `${selectedHour}:${selectedMinute} ${selectedAmPm}`, { shouldValidate: true });
+  }, [selectedHour, selectedMinute, selectedAmPm, setValue]);
 
   // --- Simulate Address Verification ---
   useEffect(() => {
@@ -415,17 +425,69 @@ export default function Booking() {
 
                     {/* Time */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-white/70 font-semibold text-xs flex items-center gap-1.5" htmlFor="time">
+                      <label className="text-white/70 font-semibold text-xs flex items-center gap-1.5">
                         <Clock size={13} className="text-primary" /> Pickup Time
                       </label>
-                      <input
-                        id="time"
-                        type="time"
-                        {...register("time")}
-                        className={`px-3.5 py-2.5 bg-bg-dark border rounded-xl text-white focus:outline-none focus:border-primary transition-all text-xs ${
-                          errors.time ? "border-red-500/40" : "border-white/10"
-                        }`}
-                      />
+                      <div className="grid grid-cols-3 gap-2">
+                        {/* Hour Dropdown */}
+                        <select
+                          value={selectedHour}
+                          onChange={(e) => setSelectedHour(e.target.value)}
+                          className="px-2.5 py-2.5 bg-bg-dark border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary text-xs cursor-pointer"
+                        >
+                          {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => {
+                            const val = h.toString().padStart(2, "0");
+                            return (
+                              <option key={val} value={val} className="bg-[#111111] text-white">
+                                {val}
+                              </option>
+                            );
+                          })}
+                        </select>
+
+                        {/* Minute Dropdown */}
+                        <select
+                          value={selectedMinute}
+                          onChange={(e) => setSelectedMinute(e.target.value)}
+                          className="px-2.5 py-2.5 bg-bg-dark border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary text-xs cursor-pointer"
+                        >
+                          {Array.from({ length: 60 }, (_, i) => i).map((m) => {
+                            const val = m.toString().padStart(2, "0");
+                            return (
+                              <option key={val} value={val} className="bg-[#111111] text-white">
+                                {val}
+                              </option>
+                            );
+                          })}
+                        </select>
+
+                        {/* AM/PM Toggles */}
+                        <div className="flex rounded-xl bg-bg-dark border border-white/10 p-0.5">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedAmPm("AM")}
+                            className={`flex-1 text-center text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
+                              selectedAmPm === "AM"
+                                ? "bg-primary text-bg-dark"
+                                : "text-white/60 hover:text-white"
+                            }`}
+                          >
+                            AM
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedAmPm("PM")}
+                            className={`flex-1 text-center text-[10px] font-bold rounded-lg transition-all cursor-pointer ${
+                              selectedAmPm === "PM"
+                                ? "bg-primary text-bg-dark"
+                                : "text-white/60 hover:text-white"
+                            }`}
+                          >
+                            PM
+                          </button>
+                        </div>
+                      </div>
+                      <input type="hidden" {...register("time")} />
                       {errors.time && (
                         <span className="text-red-400 text-[10px] font-light mt-0.5 flex items-center gap-1">
                           <AlertCircle size={10} /> {errors.time.message}

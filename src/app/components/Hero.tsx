@@ -8,16 +8,34 @@ export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.defaultMuted = true;
-      videoRef.current.muted = true;
-      const playPromise = videoRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.catch((err) => {
-          console.log("Autoplay check:", err);
-        });
-      }
-    }
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const attemptPlay = () => {
+      video.play().catch((err) => {
+        console.log("Play attempt failed:", err);
+      });
+    };
+
+    attemptPlay();
+
+    // Try playing on user interaction to bypass aggressive autoplay blocks
+    const handleInteraction = () => {
+      attemptPlay();
+      window.removeEventListener("touchstart", handleInteraction);
+      window.removeEventListener("click", handleInteraction);
+    };
+
+    window.addEventListener("touchstart", handleInteraction);
+    window.addEventListener("click", handleInteraction);
+
+    return () => {
+      window.removeEventListener("touchstart", handleInteraction);
+      window.removeEventListener("click", handleInteraction);
+    };
   }, []);
 
   const scrollToBooking = () => {
