@@ -1,9 +1,25 @@
 "use client";
 
+import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Phone, Calendar, CheckCircle } from "lucide-react";
 
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          console.log("Autoplay check:", err);
+        });
+      }
+    }
+  }, []);
+
   const scrollToBooking = () => {
     const element = document.getElementById("booking");
     if (element) {
@@ -28,6 +44,7 @@ export default function Hero() {
       {/* Cinematic Video Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
