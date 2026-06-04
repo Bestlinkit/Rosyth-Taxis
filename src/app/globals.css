@@ -1,0 +1,52 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #F5C542;
+  --color-dark: #111111;
+  --color-bg-dark: #0A0A0A;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Clash Display', sans-serif;
+}
+
+:root {
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F5C542;
+}
+
+/* Smooth selection colors */
+::selection {
+  background-color: #F5C542;
+  color: #0A0A0A;
+}
+
+/* Simple animations utility */
+.text-stroke-primary {
+  -webkit-text-stroke: 1px #F5C542;
+  color: transparent;
+}
