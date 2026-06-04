@@ -16,6 +16,18 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   const scrollToSection = (id: string) => {
     setIsOpen(false);
     const element = document.getElementById(id);
@@ -37,7 +49,9 @@ export default function Navbar() {
     <nav
       id="main-navbar"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        isOpen
+          ? "bg-black border-b border-white/5 py-4"
+          : scrolled
           ? "bg-bg-dark/90 backdrop-blur-md border-b border-white/5 py-4"
           : "bg-transparent py-6"
       }`}
@@ -137,7 +151,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`md:hidden fixed inset-0 top-[72px] z-40 bg-bg-dark border-t border-white/5 transition-transform duration-300 ease-in-out ${
+        className={`md:hidden fixed inset-0 top-[72px] z-40 bg-black border-t border-white/5 transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

@@ -28,17 +28,13 @@ export default function Hero() {
       {/* Cinematic Video Background */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
-          autoPlay={true}
-          loop={true}
-          muted={true}
-          playsInline={true}
-          className="absolute top-1/2 left-1/2 min-w-full min-h-full -translate-x-1/2 -translate-y-1/2 object-cover scale-[1.03]"
-        >
-          <source
-            src="/IMG/Hero BG/convert_to_a_smooth_hero_secti.mp4"
-            type="video/mp4"
-          />
-        </video>
+          autoPlay
+          loop
+          muted
+          playsInline
+          src="/IMG/hero-bg/convert_to_a_smooth_hero_secti.mp4"
+          className="absolute top-1/2 left-1/2 min-w-full min-h-full -translate-x-1/2 -translate-y-1/2 object-cover scale-[1.03] pointer-events-none"
+        />
         {/* Dark overlay with slight vignette */}
         <div className="absolute inset-0 bg-gradient-to-t from-bg-dark via-bg-dark/75 to-bg-dark/50" />
       </div>
